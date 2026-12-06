@@ -1,0 +1,104 @@
+ <!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cookie Clicker</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Pixelify+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <main class="game-shell">
+        <section class="play-area">
+            <header class="topbar">
+                <div class="cookie-total">
+                    <span id="cookie-count">0</span>
+                    <span class="cookie-label">Cookies</span>
+                </div>
+
+                <div class="production">
+                    <span id="cps-count">0</span> cookies per second
+                </div>
+                <div class="top-progress">
+                    <div id="progress-fill"></div>
+                </div>
+            </header>
+
+            <div class="play-world">
+                <div class="world-decoration decoration-one"></div>
+                <div class="world-decoration decoration-two"></div>
+
+                <div class="cookie-stage">
+                    <div class="cookie-glow"></div>
+                    <button class="big-cookie" id="cookie-button">
+                        <img src="assets/cookie.png" alt="click the cookie">
+                    </button>
+                    <p class="click-hint">CLICK TO BAKE!</p>
+                </div>
+
+                <div class="floating-layer" id="floating-layer"></div>
+            </div>
+
+            <footer class="play-footer">
+                <span>FRESH FROM THE OVEN</span>
+                <span>COOKIE CORNER</span>
+            </footer>
+        </section>
+
+        <aside class="sidebar"> 
+            <nav class="tabbar">
+                <button class="tab active" data-tab="shop" title="Shop">
+                    🏪
+                </button>
+                <button class="tab" data-tab="upgrades" title="Upgrades">
+                    ⚡
+                </button>
+                <button class="tab" data-tab="achievements" title="Achievements">
+                    🏆
+                </button>
+                <button class="tab" data-tab="stats" title="Stats">
+                    📊
+                </button>
+                <button class="tab" data-tab="settings" title="Settings">
+                    ⚙️
+                </button>
+            </nav>
+
+            <div class="panel-heading">
+                <div>
+                    <p class="eyebrow">YOUR BAKERY</p>
+                    <h1 id="panel-title">Cookie Shop</h1>
+                </div>
+
+                <span class="panel-cookie">🍪</span>
+            </div>
+
+            <section class="panel-content active" id="shop">
+                <p class="section-label">BUILD YOUR BAKERY</p>
+                <div id="shop-items"></div>
+            </section>
+            <section class="panel-content hidden" id="upgrades">
+                <p class="section-label">MAKE BETTER COOKIES</p>
+                <div id="upgrade-items"></div>
+            </section>
+            <section class="panel-content hidden" id="achievements">
+                <p class="section-label">YOUR MILESTONES</p>
+                <div id="achievement-items"></div>
+            </section>
+            <section class="panel-content hidden" id="stats">
+                <p class="section-label">BAKERY STATISTICS</p>
+                <div id="stats-content"></div>
+            </section>
+            <section class="panel-content hidden" id="settings">
+                <p class="section-label" id="settings">CUSTOMISE YOUR GAME</p>
+                <div id="settings-content"></div>
+            </section>
+        </aside>
+    </main>
+
+    <div class="toast" id="toast"></div>
+    <script src="js/game.js"></script>
+</body>
+</html>
