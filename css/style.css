@@ -293,6 +293,50 @@ button {
     color: white;
 }
 
+.big-cookie.pop {
+    animation: cookie-pop .22 ease;
+}
+
+@keyframes cookie-pop {
+    0% {
+        transform: scale(1);
+    }
+
+    45% {
+        transform: scale(.9) rotate(-4deg);
+    }
+
+    100% {
+        transform: scale(1);
+    }
+}
+
+.float-number {
+    position: absolute;
+    color: #86532e;
+    font-size: 21px;
+    font-weight: 700;
+    text-shadow: 0 2px 0 #fff5e7;
+    pointer-events: none;
+    animation: float-up .85 ease-out forwards;
+}
+
+@keyframes float-up {
+    from {
+        opacity: 0;
+        transform: translate(-50%, 0) scale(.8);
+    }
+
+    15% {
+        opacity: 1;
+    }
+
+    to {
+        opacity: 0;
+        transform: translate(-50%, -90px) scale(1.15);
+    }
+}
+
 @media (max-width: 760px) {
     body {
         padding: 0;
