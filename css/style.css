@@ -246,3 +246,89 @@ button {
     background: #fff3dc;
     border-bottom: 2px solid #e2c39b;
 }
+
+.eyebrow {
+    margin: 0;
+    font-size: 10px;
+    color: #b18b65;
+}
+
+.panel-heading h1 {
+    margin: 2px 0 0;
+    font-size: 20px;
+}
+
+.panel-cookie {
+    font-size: 25px;
+}
+
+.panel-content {
+    flex: 1 1 0;
+    min-height: 0;
+    overflow-y: auto;
+    padding: 12px;
+    scrollbar-width: thin;
+    scrollbar-color: #d5b995 transparent;
+}
+
+.section-label {
+    margin: 4px 3px 10px;
+    color: #a18568;
+    font-size: 10px;
+    letter-spacing: .1em;
+}
+
+.hidden {
+    display: none !important;
+}
+
+.toast {
+    position: fixed;
+    left: 50%;
+    bottom: 28px;
+    transform: translateX(-50%);
+    padding: 12px 18px;
+    border-radius: 8px;
+    background: #60432e;
+    color: white;
+}
+
+@media (max-width: 760px) {
+    body {
+        padding: 0;
+        display: block;
+    }
+
+    .game-shell {
+        width: 100%;
+        height: 100dvh;
+        min-height: 0;
+        grid-template-columns: 1fr;
+        grid-template-rows: minmax(330px, 48vh) minmax(0, 1fr);
+        border: 0;
+        border-radius: 0;
+    }
+
+    .sidebar {
+        border-left: 0;
+        border-top: 3px solid #bd8b5d;
+    }
+
+    .topbar {
+        height: 88px;
+        flex-basis: 88px;
+    }
+
+    .cookie-total {
+        font-size: 30px;
+    }
+
+    .tabbar {
+        height: 57px;
+        flex-basis: 57px;
+    }
+
+    .big-cookie {
+        width: min(210px, 48vw);
+    }
+}
