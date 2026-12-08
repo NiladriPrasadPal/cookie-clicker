@@ -294,7 +294,7 @@ button {
 }
 
 .big-cookie.pop {
-    animation: cookie-pop .22 ease;
+    animation: cookie-pop .22s ease;
 }
 
 @keyframes cookie-pop {
@@ -318,8 +318,77 @@ button {
     font-weight: 700;
     text-shadow: 0 2px 0 #fff5e7;
     pointer-events: none;
-    animation: float-up .85 ease-out forwards;
+    animation: float-up .85s ease-out forwards;
+    z-index: 5;
 }
+
+.item-card {
+    display: grid;
+    grid-template-columns: 48px minmax(0, 1fr) 30px;
+    align-items: center;
+    gap: 11px;
+    padding: 10px;
+    min-height: 76px;
+    margin-bottom: 9px;
+    background: #fffaf2;
+    border: 1px solid #e5d2b8;
+    border-radius: 10px;
+    transition: transform .15s ease, border-color .15s ease;
+}
+
+.item-card:hover {
+    transform: translateY(-2px);
+    border-color: #c99b6d;
+}
+
+.item-icon {
+    width: 46px;
+    height: 46px;
+    display: grid;
+    place-items: center;
+    border-radius: 9px;
+    background: #f1dfc5;
+    color: #80502f;
+    font-size: 22px;
+    font-height: 700;
+}
+
+.item-info {
+    min-width: 0;
+}
+
+.item-name {
+    margin: 0;
+    font-size: 14px;
+    font-weight: 700;
+}
+
+.item-description {
+    margin: 3px 0;
+    font-size: 10px;
+    color: #987a60;
+}
+
+.item-price {
+    margin: 4px 0 0;
+    font-size: 11px;
+    color: #a76532;
+    font-weight: 700;
+}
+
+.item-count {
+    display: grid;
+    place-items: center;
+    width: 27px;
+    height: 27px;
+    border-radius: 7px;
+    background: #f0e1cd;
+    font-size: 12px;
+    font-weight: 700;
+}
+
+
+
 
 @keyframes float-up {
     from {

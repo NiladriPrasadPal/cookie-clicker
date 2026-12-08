@@ -2,24 +2,85 @@ const game = {
     cookies: 0,
     cookiesPerSecond: 0,
     totalClicks: 0,
-    clickPower: 1
+    clickPower: 1,
+    buildings: {}
 };
 
 const cookieCount = document.getElementById("cookie-count");
 const cpsCount = document.getElementById("cps-count");
 const tabs = document.querySelectorAll(".tab");
-const panels = document.querySelector(".panel-content");
+const panels = document.querySelectorAll(".panel-content");
 const panelTitle = document.getElementById("panel-title");
 const cookieButton = document.getElementById("cookie-button");
 const floatingLayer = document.getElementById("floating-layer");
+const shopItems = document.getElementById("shop-items");
 
 const tabTitles = {
     shop: 'Cookie Shop',
     upgrades: "Upgrades",
-    achivements: "Achievements",
+    achievements: "Achievements",
     stats: "Statistics",
     settings: "Settings"
 };
+
+const buildings = [
+    {
+        id: "cursor",
+        name: "Cursor",
+        description: "A little helper for your bakery.",
+        price: 15,
+        cps: 0.1
+    },
+    {
+        id: "grandma",
+        name: "Grandma",
+        description: "Baking cookies with love.",
+        price: 100,
+        cps: 1
+    },
+    {
+        id: "bakery",
+        name: "Bakery",
+        description: "Fresh cookies from the oven.",
+        price: 2500,
+        cps: 20
+    },
+    {
+        id: "farm",
+        name: "Cookie Farm",
+        description: "Growing ingredients for cookies.",
+        price: 2500,
+        cps: 20
+    },
+    {
+        id: "mine",
+        name: "Cookie Mine",
+        description: "Digging up delicious resources.",
+        price: 12000,
+        cps: 90
+    },
+    {
+        id: "factory",
+        name: "Factory",
+        description: "Mass-producing cookies.",
+        price: 65000,
+        cps: 400
+    },
+    {
+        id: "lab",
+        name: "Cookie Lab",
+        description: "Experimenting with new recipes.",
+        price: 350000,
+        cps: 1800
+    },
+    {
+        id: "planet",
+        name: "Cookie Planet",
+        description: "A whole planet of cookies.",
+        price: 2000000,
+        cps: 9000
+    }
+];
 
 tabs.forEach(tab => {
     tab.addEventListener("click", () => {
@@ -71,3 +132,34 @@ function createFloatingNumber(event) {
         number.remove();
     }, 850);
 }
+
+function renderShop() {
+    shopItems.innerHTML = buildings.map(building => {
+        const owned = game.buildings[building.id] || 0;
+
+        return `
+            <article class="item-card">
+                <div class="item-icon">
+                    ${building.name.charAt(0)}
+                </div>
+                <div class="item-info">
+                    <p class="item-name">
+                        ${building.name}
+                    </p>
+                    <p class="item-description">
+                        ${building.description}
+                    </p>
+                    <p class="item-price">
+                        ${building.price.toLocaleString()} cookies
+                    </p>
+                </div>
+
+                <div class="item-count">
+                    ${owned}
+                </div>
+            </article>
+        `;
+    }).join("");
+}
+
+renderShop();
