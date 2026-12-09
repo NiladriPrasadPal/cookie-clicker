@@ -341,15 +341,20 @@ button {
 }
 
 .item-icon {
-    width: 46px;
-    height: 46px;
+    width: 48px;
+    height: 48px;
     display: grid;
     place-items: center;
     border-radius: 9px;
     background: #f1dfc5;
-    color: #80502f;
-    font-size: 22px;
-    font-height: 700;
+    overflow: hidden;
+}
+
+.item-icon svg {
+    width: 42px;
+    height: 42px;
+    display: block;
+    shape-rendering: crispEdges;
 }
 
 .item-info {
