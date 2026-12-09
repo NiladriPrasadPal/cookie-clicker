@@ -324,7 +324,7 @@ button {
 
 .item-card {
     display: grid;
-    grid-template-columns: 48px minmax(0, 1fr) 30px;
+    grid-template-columns: 48px minmax(0, 1fr) 30px auto;
     align-items: center;
     gap: 11px;
     padding: 10px;
@@ -387,6 +387,30 @@ button {
     font-weight: 700;
 }
 
+
+.buy-button {
+    padding: 7px 11px;
+    border: 1px solid #b87943;
+    border-radius: 7px;
+    background: #d58b43;
+    color: #fff8ec;
+    font-family: inherit;
+    font-size: 12px;
+    cursor: pointer;
+    transition: background .15s ease, transform .15s ease;
+}
+
+.buy-button:hover:not(:disabled) {
+    background: #bd7433;
+    transform: translateY(-1px);
+}
+
+.buy-button:disabled {
+    background: #e6d6c2;
+    border-color: #d8c5ad;
+    color: #a9947d;
+    cursor: not-allowed;
+}
 
 
 

@@ -106,6 +106,8 @@ tabs.forEach(tab => {
 function updateDisplay() {
     cookieCount.textContent = Math.floor(game.cookies);
     cpsCount.textContent = game.cookiesPerSecond;
+
+    renderShop();
 }
 
 cookieButton.addEventListener("click", (event) => {
@@ -136,6 +138,7 @@ function createFloatingNumber(event) {
 function renderShop() {
     shopItems.innerHTML = buildings.map(building => {
         const owned = game.buildings[building.id] || 0;
+        const price = Math.ceil(building.price * Math.pow(1.15, owned));
 
         return `
             <article class="item-card">
@@ -143,23 +146,51 @@ function renderShop() {
                     ${building.name.charAt(0)}
                 </div>
                 <div class="item-info">
-                    <p class="item-name">
-                        ${building.name}
-                    </p>
-                    <p class="item-description">
-                        ${building.description}
-                    </p>
+                    <p class="item-name">${building.name}</p>
+                    <p class="item-description">${building.description}</p>
                     <p class="item-price">
                         ${building.price.toLocaleString()} cookies
                     </p>
                 </div>
 
-                <div class="item-count">
-                    ${owned}
-                </div>
+                <div class="item-count">${owned}</div>
+                <button
+                    class="buy-button"
+                    data-bulding-id="${building.id}"
+                    ${game.cookies < price? "disabled" : ""}
+                >
+                    Buy
+                </button>
             </article>
         `;
     }).join("");
 }
 
-renderShop();
+shopItems.addEventListener("click", (event) => {
+    const button = event.target.closest(".buy-button");
+    if (!button) return;
+    const buildingId = button.dataset.buildingId;
+    buyBuilding(buildingId);
+});
+
+function buyBuilding(buildingId) {
+    const building = buildings.find(item => item.id === buildingId);
+
+    if (!building) return;
+
+    const owned = game.buildings[buildingId] || 0;
+    const price = Math.ceil(building.price * Math.pow(1.15, owned));
+
+    if (game.cookies < price) return;
+    game.cookies -= price;
+    game.buildings[buildingId] = owned + 1;
+    game.cookiesPerSecond = buildings.reduce((total, item) => {
+        const count = game.buildings[item.id] || 0;
+        return total + count * item.cps;
+    }, 0);
+
+    updateDisplay();
+}
+
+updateDisplay();
+
