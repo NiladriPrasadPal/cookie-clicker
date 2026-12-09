@@ -333,11 +333,10 @@ button {
     background: #fffaf2;
     border: 1px solid #e5d2b8;
     border-radius: 10px;
-    transition: transform .15s ease, border-color .15s ease;
+    transition: border-color .2s ease;
 }
 
 .item-card:hover {
-    transform: translateY(-2px);
     border-color: #c99b6d;
 }
 

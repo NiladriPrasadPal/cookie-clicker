@@ -105,9 +105,8 @@ tabs.forEach(tab => {
 
 function updateDisplay() {
     cookieCount.textContent = Math.floor(game.cookies);
-    cpsCount.textContent = game.cookiesPerSecond;
-
-    renderShop();
+    cpsCount.textContent = Number(game.cookiesPerSecond.toFixed(1));
+    updateShopButtons();
 }
 
 cookieButton.addEventListener("click", (event) => {
@@ -149,14 +148,14 @@ function renderShop() {
                     <p class="item-name">${building.name}</p>
                     <p class="item-description">${building.description}</p>
                     <p class="item-price">
-                        ${building.price.toLocaleString()} cookies
+                        ${price.toLocaleString()} cookies
                     </p>
                 </div>
 
                 <div class="item-count">${owned}</div>
                 <button
                     class="buy-button"
-                    data-bulding-id="${building.id}"
+                    data-building-id="${building.id}"
                     ${game.cookies < price? "disabled" : ""}
                 >
                     Buy
@@ -164,6 +163,17 @@ function renderShop() {
             </article>
         `;
     }).join("");
+}
+
+function updateShopButtons() {
+    document.querySelectorAll(".buy-button").forEach(button => {
+        const buildingId = button.dataset.buildingId;
+        const building = buildings.find(item => item.id === buildingId);
+        if (!building) return;
+        const owned = game.buildings[buildingId] || 0;
+        const price = Math.ceil(building.price * Math.pow(1.15, owned));
+        button.disabled = game.cookies < price;
+    });
 }
 
 shopItems.addEventListener("click", (event) => {
@@ -190,7 +200,15 @@ function buyBuilding(buildingId) {
     }, 0);
 
     updateDisplay();
+    renderShop();
 }
 
 updateDisplay();
+renderShop();
+
+setInterval(() => {
+    game.cookies += game.cookiesPerSecond / 10;
+
+    updateDisplay();
+}, 100);
 
