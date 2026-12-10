@@ -3,7 +3,8 @@ const game = {
     cookiesPerSecond: 0,
     totalClicks: 0,
     clickPower: 1,
-    buildings: {}
+    buildings: {},
+    purchasedUpgrades: []
 };
 
 const cookieCount = document.getElementById("cookie-count");
@@ -14,6 +15,7 @@ const panelTitle = document.getElementById("panel-title");
 const cookieButton = document.getElementById("cookie-button");
 const floatingLayer = document.getElementById("floating-layer");
 const shopItems = document.getElementById("shop-items");
+const upgradeItems = document.getElementById("upgrade-items");
 
 const tabTitles = {
     shop: 'Cookie Shop',
@@ -131,6 +133,37 @@ const buildings = [
     }
 ];
 
+const upgrades = [
+    {
+        id: "reinforced-finger",
+        name: "Reinforced Finger",
+        description: "Double your cookie clicking power.",
+        price: 100,
+        multiplier: 2
+    },
+    {
+        id: "double-click",
+        name: "Double Click",
+        description: "Make every click twice as powerful.",
+        price: 500,
+        multiplier: 2
+    },
+    {
+        id: "super-click",
+        name: "Super Click",
+        description: "Your clicking power increases again.",
+        price: 2500,
+        multiplier: 3
+    },
+    {
+        id: "cookie-magic",
+        name: "Cookie Magic",
+        description: "Harness the power of magical cookies.",
+        price: 10000,
+        multiplier: 5
+    }
+];
+
 tabs.forEach(tab => {
     tab.addEventListener("click", () => {
         const selectedTab = tab.dataset.tab;
@@ -156,6 +189,7 @@ function updateDisplay() {
     cookieCount.textContent = Math.floor(game.cookies);
     cpsCount.textContent = Number(game.cookiesPerSecond.toFixed(1));
     updateShopButtons();
+    updateUpgradeButtons();
 }
 
 cookieButton.addEventListener("click", (event) => {
@@ -214,6 +248,43 @@ function renderShop() {
     }).join("");
 }
 
+function renderUpgrades() {
+    const availableUpgrades = upgrades.filter(upgrade => {
+        return !game.purchasedUpgrades.includes(upgrade.id);
+    });
+
+    if (availableUpgrades.length === 0) {
+        upgradeItems.innerHTML = `
+            <p class="empty-message">
+                You've purchased every upgrade!
+            </p>
+        `;
+        return;
+    }
+
+    upgradeItems.innerHTML = availableUpgrades.map(upgrade => {
+        return `
+            <article class="item-card upgrade-card">
+                <div class="item-info">
+                    <p class="item-name">${upgrade.name}</p>
+                    <p class="item-description">${upgrade.description}</p>
+                    <p class="item-price">
+                        ${upgrade.price.toLocaleString()} cookies
+                    </p>
+                </div>
+
+                <button
+                    class="buy-button"
+                    data-upgrade-id="${upgrade.id}"
+                    ${game.cookies < upgrade.price ? "disabled" : ""}
+                >
+                    Buy
+                </button>
+            </article>
+        `;
+    }).join("");
+}
+
 function updateShopButtons() {
     document.querySelectorAll(".buy-button").forEach(button => {
         const buildingId = button.dataset.buildingId;
@@ -252,8 +323,42 @@ function buyBuilding(buildingId) {
     renderShop();
 }
 
+upgradeItems.addEventListener("click", event => {
+    const button = event.target.closest(".buy-button");
+    if (!button) return;
+    const upgradeId = button.dataset.upgradeId;
+    buyUpgrade(upgradeId);
+});
+
+function buyUpgrade(upgradeId) {
+    const upgrade = upgrades.find(item => item.id === upgradeId);
+    if (!upgrade) return;
+    if (game.purchasedUpgrades.includes(upgradeId)) return;
+    if (game.cookies < upgrade.price) return;
+
+    game.cookies -= upgrade.price;
+    game.clickPower *= upgrade.multiplier;
+    game.purchasedUpgrades.push(upgradeId);
+
+    updateDisplay();
+    renderUpgrades();
+}
+
+function updateUpgradeButtons() {
+    document.querySelectorAll("[data-upgrade-id]").forEach(button => {
+        const upgrade = upgrades.find(item => 
+            item.id === button.dataset.upgradeId
+        );
+
+        if (!upgrade) return;
+
+        button.disabled = game.cookies < upgrade.price;
+    });
+}
+
 updateDisplay();
 renderShop();
+renderUpgrades();
 
 setInterval(() => {
     game.cookies += game.cookiesPerSecond / 10;
