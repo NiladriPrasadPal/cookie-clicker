@@ -4,7 +4,10 @@ const game = {
     totalClicks: 0,
     clickPower: 1,
     buildings: {},
-    purchasedUpgrades: []
+    purchasedUpgrades: [],
+    totalCookiesEarned: 0,
+    totalBuildingPurchased: 0,
+    unlockedAchievements: []
 };
 
 const cookieCount = document.getElementById("cookie-count");
@@ -16,6 +19,7 @@ const cookieButton = document.getElementById("cookie-button");
 const floatingLayer = document.getElementById("floating-layer");
 const shopItems = document.getElementById("shop-items");
 const upgradeItems = document.getElementById("upgrade-items");
+const achievementItems = document.getElementById("achievement-items");
 
 const tabTitles = {
     shop: 'Cookie Shop',
@@ -164,6 +168,51 @@ const upgrades = [
     }
 ];
 
+const achievements = [
+    {
+        id: "first-click",
+        name: "First Click",
+        description: "Click your first cookie.",
+        requirement: 1,
+        type: "clicks"
+    },
+    {
+        id: "click-happy",
+        name: "Click Happy",
+        description: "Click the cookie 100 times.",
+        requirement: 100,
+        type: "clicks"
+    },
+    {
+        id: "cookie-collector",
+        name: "Cookie Collector",
+        description: "Earn 1,000 cookies.",
+        requirement: 1000,
+        type: "cookies"
+    },
+    {
+        id: "cookie-collector",
+        name: "Cookie Collector",
+        description: "Earn 10,000 cookies.",
+        requirement: 10000,
+        type: "cookies"
+    },
+    {
+        id: "first-helper",
+        name: "First Helper",
+        description: "Purchase your first building.",
+        requirement: 1,
+        type: "buildings",
+    },
+    {
+        id: "big-buisness",
+        name: "Big Buisness",
+        description: "Purchase 25 buildings.",
+        requirement: 25,
+        type: "buildings"
+    }
+];
+
 tabs.forEach(tab => {
     tab.addEventListener("click", () => {
         const selectedTab = tab.dataset.tab;
@@ -195,6 +244,7 @@ function updateDisplay() {
 cookieButton.addEventListener("click", (event) => {
     game.cookies += game.clickPower;
     game.totalClicks++;
+    game.totalCookiesEarned += game.clickPower;
     updateDisplay();
     cookieButton.classList.remove("pop");
     void cookieButton.offsetWidth;
@@ -285,6 +335,47 @@ function renderUpgrades() {
     }).join("");
 }
 
+function renderAchivements() {
+    achievementItems.innerHTML = achievements.map(achievement => {
+        const unlocked = game.unlockedAchievements.includes(achievement.id);
+
+        return `
+            <article class="item-card achievement-card ${unlocked ? "unlocked" : "locked"}">
+                <div class="item-info">
+                    <p class="item-name">${achievement.name}</p>
+                    <p class="item-description">${achievement.description}</p>
+                </div>
+
+                <span class="achievement-status">
+                    ${unlocked ? "UNLOCKED" : "LOCKED"}
+                </span>
+            </article>
+        `;
+    }).join("");
+}
+
+function checkAchievements() {
+    achievements.forEach(achievement => {
+        if (game.unlockedAchievements.includes(achievement.id)) {
+            return;
+        }
+        let progress = 0;
+        if (achievement.type === "clicks") {
+            progress = game.totalClicks;
+        }
+        if (achievement.type === "cookies") {
+            progress = game.totalCookiesEarned;
+        }
+        if (achievement.type === "buildings") {
+            progress = game.totalBuildingsPurchased;
+        }
+        if (progress >= achievement.requirement) {
+            game.unlockedAchievements.push(achievement.id);
+            renderAchivements();
+        }
+    });
+}
+
 function updateShopButtons() {
     document.querySelectorAll(".buy-button").forEach(button => {
         const buildingId = button.dataset.buildingId;
@@ -314,6 +405,8 @@ function buyBuilding(buildingId) {
     if (game.cookies < price) return;
     game.cookies -= price;
     game.buildings[buildingId] = owned + 1;
+    game.totalBuildingPurchased++,
+    checkAchievements();
     game.cookiesPerSecond = buildings.reduce((total, item) => {
         const count = game.buildings[item.id] || 0;
         return total + count * item.cps;
@@ -359,10 +452,12 @@ function updateUpgradeButtons() {
 updateDisplay();
 renderShop();
 renderUpgrades();
+renderAchivements();
 
 setInterval(() => {
     game.cookies += game.cookiesPerSecond / 10;
-
+    game.totalCookiesEarned += game.cookiesPerSecond / 10;
+    checkAchievements();
     updateDisplay();
 }, 100);
 

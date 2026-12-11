@@ -416,6 +416,58 @@ button {
     cursor: not-allowed;
 }
 
+.achievement-card {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 15px;
+}
+
+.achievement-card.locked {
+    opacity: 0.55;
+}
+
+.achievement-card.unlocked {
+    border-color: var(--caramel);
+}
+
+.achievement-status {
+    flex-shrink: 0;
+    font-size: 11px;
+    font-weight: 700;
+    color: #a47748;
+}
+
+.achievement-card.unlocked .achievement-status {
+    color: #648047;
+}
+
+.upgrade-card {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 15px;
+}
+
+.upgrade-card .item-info {
+    flex: 1;
+    min-width: 0;
+}
+
+.upgrade-card .item-name {
+    margin-bottom: 8px;
+}
+
+.upgrade-card .item-price {
+    color: var(--caramel);
+    font-size: 13px;
+    font-weight: 700;
+}
+
+.upgrade-card .buy-button {
+    flex-shrink: 0;
+}
+
 
 
 @keyframes float-up {
