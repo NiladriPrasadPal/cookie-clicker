@@ -21,6 +21,11 @@ const shopItems = document.getElementById("shop-items");
 const upgradeItems = document.getElementById("upgrade-items");
 const achievementItems = document.getElementById("achievement-items");
 const statsContent = document.getElementById("stats-content");
+const saveButton = document.getElementById("save-button");
+const resetButton = document.getElementById("reset-button");
+const saveStatus = document.getElementById("save-status");
+
+const SAVE_KEY = "cookieCornerSave";
 
 const tabTitles = {
     shop: 'Cookie Shop',
@@ -497,6 +502,66 @@ function updateUpgradeButtons() {
     });
 }
 
+function saveGame() {
+    localStorage.setItem(SAVE_KEY, JSON.stringify(game));
+    saveStatus.textContent = "Game saved successfully!";
+}
+
+function loadGame() {
+    const savedGame = localStorage.getItem(SAVE_KEY);
+
+    if(!savedGame) {
+        return;
+    }
+
+    try {
+        const data = JSON.parse(savedGame);
+        Object.assign(game, data);
+        game.buildings = game.buildings || {};
+        game.purchasedUpgrades = game.purchasedUpgrades || [];
+        game.unlockedAchievements = game.unlockedAchievements || [];
+
+        game.cookiesPerSecond = buildings.reduce((total, building) => {
+            const owned = game.building[building.id] || 0;
+            return total + owned * building.cps;
+        }, 0);
+
+        saveStatus.textContent = "Previous save loaded!";
+    } catch (error) {
+        console.error("Could not load save:", error);
+        saveStatus.textContent = "Your save could not be loaded.";
+    }
+}
+
+saveButton.addEventListener("click", () => {
+    saveGame();
+});
+
+resetButton.addEventListener("click", () => {
+    const confirmed = confirm(
+        "Are you sure you want to reset your entire bakery?"
+    );
+
+    if (!confirmed) return;
+
+    localStorage.removeItem(SAVE_KEY);
+    game.cookies = 0;
+    game.cookiesPerSecond = 0;
+    game.totalClicks = 0;
+    game.totalCookiesEarned = 0;
+    game.totalBuildingPurchased = 0;
+    game.clickPower = 1;
+    game.buildings = {};
+    game.purchasedUpgrades = [];
+    game.unlockedAchievements = [];
+    renderShop();
+    renderUpgrades();
+    renderAchievements();
+    updateDisplay();
+    saveStatus.textContent= "Your bakery has been reset!";
+});
+
+loadGame();
 updateDisplay();
 renderShop();
 renderUpgrades();
@@ -508,4 +573,8 @@ setInterval(() => {
     checkAchievements();
     updateDisplay();
 }, 100);
+
+setInterval(() => {
+    saveGame();
+}, 5000);
 
